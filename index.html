@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Oathstray</title>
+  <link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="frame">
+      <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+      <div id="loader">
+        <h1>OATHSTRAY</h1>
+        <div id="bar"><div id="fill"></div></div>
+        <p>BROWSER DEMO</p>
+        <div id="error"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var canvas = document.getElementById('unity-canvas');
+    var config = {
+      dataUrl: 'Build/content.data.unityweb',
+      frameworkUrl: 'Build/content.framework.js.unityweb',
+      codeUrl: 'Build/content.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: "Limited Input",
+      productName: "Oathstray",
+      productVersion: "0.1.0",
+      devicePixelRatio: 1,
+      matchWebGLToCanvasSize: false,
+      showBanner: function (msg, type) {
+        if (type === 'error') { var e = document.getElementById('error'); e.style.display = 'block'; e.textContent = msg; }
+        else console.warn(msg);
+      }
+    };
+    // A fixed 1280x720 backbuffer keeps the pixel UI crisp; CSS scales it to the itch.io frame or fullscreen.
+    canvas.width = 1280; canvas.height = 720;
+    var script = document.createElement('script');
+    script.src = 'Build/content.loader.js';
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (p) {
+        document.getElementById('fill').style.width = (100 * p) + '%';
+      }).then(function (instance) {
+        window.oathstrayInstance = instance;
+        var l = document.getElementById('loader');
+        l.style.opacity = '0';
+        setTimeout(function () { l.remove(); }, 450);
+        canvas.focus();
+      }).catch(function (message) {
+        var e = document.getElementById('error'); e.style.display = 'block'; e.textContent = message;
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
