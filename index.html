@@ -22,9 +22,9 @@
   <script>
     var canvas = document.getElementById('unity-canvas');
     var config = {
-      dataUrl: 'Build/abd680584676c2113a27ac83b76ed60a.data',
-      frameworkUrl: 'Build/47e47fcdb328bacb527b7969dd9d5eed.framework.js',
-      codeUrl: 'Build/2f3d9a8f8a4d05110b27f1d80b7b32ca.wasm',
+      dataUrl: 'Build/2dab965384821ef0d07a3fade577c90b.data',
+      frameworkUrl: 'Build/7bc8402be9a1dce2ab3eaf42599eb3f1.framework.js',
+      codeUrl: 'Build/9a5ef91aa2eaf58c084650ae8f7f910b.wasm',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Limited Input",
       productName: "Oathstray",
@@ -39,7 +39,7 @@
     // A fixed 1280x720 backbuffer keeps the pixel UI crisp; CSS scales it to the itch.io frame or fullscreen.
     canvas.width = 1280; canvas.height = 720;
     var script = document.createElement('script');
-    script.src = 'Build/26df925c5193c2c781cce2c519304c5b.loader.js';
+    script.src = 'Build/20cf7bf59da2109f54d1c632e1db41fb.loader.js';
     script.onload = function () {
       createUnityInstance(canvas, config, function (p) {
         document.getElementById('fill').style.width = (100 * p) + '%';
