@@ -22,24 +22,23 @@
   <script>
     var canvas = document.getElementById('unity-canvas');
     var config = {
-      dataUrl: 'Build/2dab965384821ef0d07a3fade577c90b.data',
-      frameworkUrl: 'Build/7bc8402be9a1dce2ab3eaf42599eb3f1.framework.js',
-      codeUrl: 'Build/9a5ef91aa2eaf58c084650ae8f7f910b.wasm',
+      dataUrl: 'Build/5e11aed48ee817c91ab7aeb15871e8c6.data',
+      frameworkUrl: 'Build/50aaa12c62d5ad82b93d4bb1f5d821f9.framework.js',
+      codeUrl: 'Build/9a57fde5896e8f4dc39bf28778112b2e.wasm',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Limited Input",
       productName: "Oathstray",
       productVersion: "0.1.0",
-      devicePixelRatio: 1,
-      matchWebGLToCanvasSize: false,
+      // WO-76: native device pixels (capped at 2x) so text and icons are rasterised at the size they are shown, never resampled.
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      matchWebGLToCanvasSize: true,
       showBanner: function (msg, type) {
         if (type === 'error') { var e = document.getElementById('error'); e.style.display = 'block'; e.textContent = msg; }
         else console.warn(msg);
       }
     };
-    // A fixed 1280x720 backbuffer keeps the pixel UI crisp; CSS scales it to the itch.io frame or fullscreen.
-    canvas.width = 1280; canvas.height = 720;
     var script = document.createElement('script');
-    script.src = 'Build/20cf7bf59da2109f54d1c632e1db41fb.loader.js';
+    script.src = 'Build/3d6ce0c88f4e602301f812376c662449.loader.js';
     script.onload = function () {
       createUnityInstance(canvas, config, function (p) {
         document.getElementById('fill').style.width = (100 * p) + '%';
