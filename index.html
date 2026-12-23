@@ -22,9 +22,9 @@
   <script>
     var canvas = document.getElementById('unity-canvas');
     var config = {
-      dataUrl: 'Build/0a51be4348a6af8131255ecd946d15aa.data',
-      frameworkUrl: 'Build/793dac748cba6a3f949cb75fbf3274e7.framework.js',
-      codeUrl: 'Build/2c1929f5371b58ece21528dacc7eda2c.wasm',
+      dataUrl: 'Build/36767f85c7e46a1b940b839c02b860a9.data',
+      frameworkUrl: 'Build/c69b2eff13c6d015b704ec5dcfab99a3.framework.js',
+      codeUrl: 'Build/167469b55f2e6ccc2085c12b6cfe02e3.wasm',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Limited Input",
       productName: "Oathstray",
@@ -38,7 +38,7 @@
       }
     };
     var script = document.createElement('script');
-    script.src = 'Build/b370391a0cfd6534884c842e6cbbe6e9.loader.js';
+    script.src = 'Build/e988628fd29a344d913e1a7d3e43efee.loader.js';
     script.onload = function () {
       createUnityInstance(canvas, config, function (p) {
         document.getElementById('fill').style.width = (100 * p) + '%';
